@@ -1,0 +1,36 @@
+#include <Servo.h>
+
+Servo servo;
+int potPin = A0;
+int redLED = 2;
+int greenLED = 3;
+int servoPin = 9;
+
+void setup() {
+  servo.attach(servoPin);
+  pinMode(redLED, OUTPUT);
+  pinMode(greenLED, OUTPUT);
+}
+
+void loop() {
+  int potValue = analogRead(potPin);             // 0–1023
+  int servoSpeed = map(potValue, 0, 1023, 0, 180); // map pot to servo speed
+
+  // Neutral (stop) = 90
+  servo.write(servoSpeed);
+
+  if (servoSpeed < 87) {           // turning left
+    digitalWrite(redLED, HIGH);
+    digitalWrite(greenLED, LOW);
+  } 
+  else if (servoSpeed > 93) {      // turning right
+    digitalWrite(greenLED, HIGH);
+    digitalWrite(redLED, LOW);
+  } 
+  else {                           // stopped
+    digitalWrite(redLED, LOW);
+    digitalWrite(greenLED, LOW);
+  }
+
+  delay(15);
+}
